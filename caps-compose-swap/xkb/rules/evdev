@@ -1,0 +1,10 @@
+// gb_omarchy custom XKB rules
+//
+// libxkbcommon searches $XDG_CONFIG_HOME/xkb (i.e. ~/.config/xkb) before the
+// system tree, so this file shadows /usr/share/X11/xkb/rules/evdev. The
+// !include pulls in every stock rule first, then we append our own option.
+
+! include %S/evdev
+
+! option = symbols
+  custom:compose_both_shifts = +custom(compose_both_shifts)

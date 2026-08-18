@@ -1,0 +1,16 @@
+// gb_omarchy custom XKB symbols
+//
+// compose_both_shifts:
+//   Compose (Multi_key) fires when both Shift keys are pressed together.
+//   Modelled on the stock shift(lshift_both_capslock) pattern, but with
+//   type TWO_LEVEL instead of ALPHABETIC on purpose:
+//
+//     ALPHABETIC maps both Shift AND Lock to Level2, so with Caps Lock ON
+//     a lone Shift press would emit Multi_key. TWO_LEVEL maps Shift only,
+//     which keeps Shift working normally while Caps Lock is engaged.
+//
+partial modifier_keys
+xkb_symbols "compose_both_shifts" {
+    key <LFSH> { [ Shift_L, Multi_key ], type[group1] = "TWO_LEVEL" };
+    key <RTSH> { [ Shift_R, Multi_key ], type[group1] = "TWO_LEVEL" };
+};
